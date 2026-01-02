@@ -1,0 +1,470 @@
+html, body, #map {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+}
+
+#map {
+  height: 100vh;
+  width: 100%;
+}
+
+/* ✅ الصندوق السفلي لاختيار اللون والملاحظة */
+.color-picker {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  width: 300px;
+}
+
+.color-picker textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* ✅ دوائر الألوان */
+.color-picker .color-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.color-picker .color-circle.red {
+  background: #FF0000;
+}
+
+.color-picker .color-circle.green {
+  background: #0EF90E;
+}
+
+.color-picker .color-circle.blue {
+  background: #007BFF;
+}
+
+.color-picker .color-circle.yellow {
+  background: #FFD700;
+}
+
+.color-picker .color-circle.orange {
+  background: #FF8800;
+}
+
+.color-picker .color-circle.purple {
+  background: #A020F0;
+}
+
+.color-picker .color-circle.pink {
+  background: #FF69B4;
+}
+
+.color-picker .color-circle:hover,
+.color-picker .color-circle.selected {
+  border-color: black;
+  transform: scale(1.1);
+}
+
+/* ✅ أزرار الحفظ والإلغاء */
+.color-picker button#savePoint {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.color-picker button#savePoint:hover {
+  background-color: #218838;
+}
+
+.color-picker button#cancelPoint {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.color-picker button#cancelPoint:hover {
+  background-color: #5a6268;
+}
+
+/* ✅ تحسين شكل popup داخل الخريطة */
+.leaflet-popup-content {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content button {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 5px;
+  color: white;
+  border: none;
+}
+
+.leaflet-popup-content p {
+  margin: 0 0 8px 0;
+}
+
+/* ✅ شريط الإحصائيات الجانبي */
+#statsBar {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1001;
+  font-size: 16px;
+  align-items: flex-start;
+}
+
+.color-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid black;
+}
+
+.color-dot.red {
+  background: #FF0000;
+}
+
+.color-dot.green {
+  background: #0EF90E;
+}
+
+/* إذا أردت لاحقاً: ممكن تضيف دوائر إحصائية لباقي الألوان هنا */
+
+/* ✅ توازن الأحجام بين أزرار الحفظ والإلغاء */
+#savePoint.flex-grow {
+  flex: 3;
+}
+
+#cancelPoint.flex-shrink {
+  flex: 1;
+}
+
+#colorPicker button {
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+#savePoint.flex-grow {
+  background-color: #28a745;
+  color: white;
+}
+
+#cancelPoint.flex-shrink {
+  background-color: #6c757d;
+  color: white;
+}
+
+
+#statsBar {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1001;
+  font-size: 12px;
+  align-items: flex-start;
+}
+
+.color-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid black;
+}
+
+/* ألوان الدوائر لكل لون */
+
+.color-dot.red { background: #FF0000; }
+.color-dot.green { background: #0EF90E; }
+.color-dot.blue { background: #007BFF; }
+.color-dot.yellow { background: #FFD700; }
+.color-dot.orange { background: #FF8800; }
+.color-dot.purple { background: #A020F0; }
+.color-dot.pink { background: #FF69B4; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* html, body, #map {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+}
+
+#map {
+  height: 100vh;
+  width: 100%;
+}
+
+.color-picker {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  width: 280px;
+}
+
+.color-picker textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.color-picker .color-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.color-picker .color-circle.red {
+  background: red;
+}
+
+.color-picker .color-circle.green {
+  background: rgb(14, 249, 14);
+}
+
+.color-picker .color-circle:hover,
+.color-picker .color-circle.selected {
+  border-color: black;
+  transform: scale(1.1);
+}
+
+.color-picker button#savePoint {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.color-picker button#savePoint:hover {
+  background-color: #218838;
+}
+
+.leaflet-popup-content {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content button {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+  text-align: center;
+}
+
+.leaflet-popup-content button:hover {
+  opacity: 0.85;
+}
+
+.leaflet-popup-content button:nth-child(2) {
+  background-color: #ffc107;
+  border: none;
+  color: #000;
+}
+
+.leaflet-popup-content button:nth-child(4) {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+}
+
+.leaflet-popup-content p {
+  margin: 0 0 8px 0;
+}
+
+
+
+#statsBar {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1001;
+  font-size: 16px;
+  align-items: flex-start;
+}
+
+.color-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid black;
+}
+
+.color-dot.red {
+  background: red;
+}
+
+.color-dot.green {
+  background: rgb(14, 249, 14);
+}
+
+
+.color-picker button#cancelPoint {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.color-picker button#cancelPoint:hover {
+  background-color: #5a6268;
+}
+
+
+#savePoint.flex-grow {
+  flex: 3;
+}
+
+#cancelPoint.flex-shrink {
+  flex: 1;
+}
+
+#colorPicker button {
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+#savePoint.flex-grow {
+  background-color: #28a745;
+  color: white;
+}
+
+#cancelPoint.flex-shrink {
+  background-color: #6c757d;
+  color: white;
+}
+
+
+
+
+
+ */
