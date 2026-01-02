@@ -13,7 +13,7 @@ app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
 // MongoDB Connection URI - عدل كلمة السر حسب بياناتك
-const mongoURI = 'mongodb+srv://adeladel963963:adeladel963963@cluster0.2yf004q.mongodb.net/pointsDB?retryWrites=true&w=majority&appName=Cluster0';
+const mongoURI = process.env.MONGODB_URI;
 
 console.log('📌 Trying to connect to MongoDB with URI:', mongoURI);
 
